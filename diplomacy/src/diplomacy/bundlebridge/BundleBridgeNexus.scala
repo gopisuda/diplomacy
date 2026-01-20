@@ -40,7 +40,7 @@ class BundleBridgeNexus[T <: Data](
         outputFn(broadcast, node.out.size)
       } else { Nil }
 
-    val typeName = outputs.headOption.map(_.typeName).getOrElse("NoOutput")
+    val typeName = outputs.headOption.map(o => o.getClass.getSimpleName).getOrElse("NoOutput")
     override def desiredName = s"BundleBridgeNexus_$typeName"
 
     node.out.map(_._1).foreach { o =>
